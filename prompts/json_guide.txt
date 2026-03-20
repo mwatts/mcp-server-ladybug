@@ -1,0 +1,31 @@
+<json-guide>
+The json extension provides native JSON support. Must be installed and loaded first:
+INSTALL json;
+LOAD json;
+
+JSON Functions:
+- to_json(value): Convert any value to JSON
+  RETURN to_json({name: 'Alice', age: 30})
+
+- json_extract(json, path): Extract values from JSON using path notation
+  RETURN json_extract({'a': 1, 'b': [1,2,3]}, '$.b[1]')
+  Paths use dot notation: '$.field.nested_field[0]'
+
+- json_object(key1, value1, ...): Create JSON object
+  RETURN json_object('name', 'Alice', 'age', 30)
+
+- json_array(value1, ...): Create JSON array
+  RETURN json_array('a', 'b', 'c')
+
+- json_merge_patch(json1, json2): Merge two JSON objects (RFC 7386)
+
+- json_array_length(json): Get length of JSON array
+- json_keys(json): Get keys of JSON object
+- json_valid(json): Check if JSON is valid
+- json_structure(json): Get the type structure of JSON
+
+JSON Data Type Usage:
+CREATE NODE TABLE Person (id INT64 PRIMARY KEY, data JSON);
+CREATE (p:Person {id: 1, data: to_json({name: 'Alice', skills: ['Python', 'SQL']})});
+MATCH (p:Person) WHERE json_extract(p.data, '$.name') = 'Alice' RETURN p;
+</json-guide>

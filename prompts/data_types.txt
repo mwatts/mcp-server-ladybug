@@ -1,0 +1,45 @@
+<data-types-guide>
+LadybugDB uses STRONGLY TYPED data types:
+
+Numeric Types:
+- INT8, INT16, INT32, INT64, INT128 (signed integers)
+- UINT8, UINT16, UINT32, UINT64 (unsigned integers)
+- FLOAT, DOUBLE (floating point)
+- DECIMAL(precision, scale) (exact decimal)
+
+String and Text:
+- STRING (UTF-8 encoded variable-length string)
+
+Temporal Types:
+- DATE (YYYY-MM-DD)
+- TIMESTAMP (YYYY-MM-DD hh:mm:ss[.zzzzzz][+-TT[:tt]])
+- INTERVAL/DURATION (date/time difference)
+
+Other Types:
+- BOOLEAN (true/false)
+- UUID (128-bit unique identifier)
+- BLOB/BYTEA (binary data up to 4KB)
+- SERIAL (auto-incrementing, like AUTO_INCREMENT)
+
+Complex Types:
+- STRUCT(key1 TYPE1, key2 TYPE2) (fixed-size nested structure)
+- MAP(key_type, value_type) (dictionary with uniform types)
+- UNION(type1, type2, ...) (variant type)
+- LIST/TYPE[] (variable-length list)
+- ARRAY/TYPE[n] (fixed-length array)
+
+JSON Type (requires json extension):
+- JSON (native JSON support through json extension)
+
+STRUCT usage:
+CREATE NODE TABLE Person (
+    id INT64 PRIMARY KEY,
+    info STRUCT(name STRING, age INT64, address STRUCT(street STRING, city STRING))
+);
+RETURN {name: 'Alice', age: 30};
+RETURN STRUCT_PACK(name := 'Alice', age := 30);
+
+MAP usage:
+CREATE NODE TABLE Scores (id INT64 PRIMARY KEY, score MAP(STRING, INT64));
+RETURN map(['math', 'science'], [95, 88]);
+</data-types-guide>

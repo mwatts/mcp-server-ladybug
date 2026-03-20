@@ -1,0 +1,38 @@
+<neo4j-differences>
+LadybugDB Cypher differs from Neo4j in several ways:
+
+1. STRONGLY TYPED schema required:
+    - CRITICAL: Must run CREATE NODE TABLE and CREATE REL TABLE BEFORE creating data
+    - Running CREATE (n:Person {...}) without first defining the table will fail with "Table Person does not exist"
+    - LadybugDB has NO flexible schema like Neo4j - you must declare schema upfront
+
+2. Different CREATE syntax:
+    - Neo4j: CREATE (n:Person {name: 'Alice'})  // Works immediately
+    - LadybugDB:
+        Step 1: CREATE NODE TABLE Person (name STRING);
+        Step 2: CREATE (n:Person {name: 'Alice'})
+
+3. COPY FROM instead of LOAD CSV:
+   - Neo4j: LOAD CSV FROM 'file.csv' AS row
+   - LadybugDB: COPY Person FROM 'file.csv'
+
+4. Relationship direction required:
+   - LadybugDB requires specifying FROM/TO in CREATE REL TABLE
+   - Relationships must have clear source and target nodes
+
+5. Semicolon required:
+   - Cypher statements in LadybugDB must end with semicolon
+
+6. Parameters use $ prefix:
+   - MATCH (n:Person) WHERE n.id = $person_id
+
+7. No MERGE with ON CREATE/ON MATCH:
+   - Use INSERT or handle conflicts differently
+
+8. Limited label expressions:
+   - No multi-label queries like Neo4j
+
+9. substring start index:
+   - Neo4j: 0-based indexing. RETURN substring("hello", 1, 4) returns "ello"
+   - LadybugDB: 1-based indexing, consistent with SQL standards
+</neo4j-differences>

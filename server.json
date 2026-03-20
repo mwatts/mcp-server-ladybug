@@ -1,9 +1,8 @@
 {
   "mcpServers": {
     "mcp-server-ladybug": {
-      "command": "uvx",
+      "command": "mcp-server-ladybug",
       "args": [
-        "mcp-server-ladybug",
         "--db-path",
         ":memory:"
       ]

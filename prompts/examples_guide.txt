@@ -1,0 +1,51 @@
+<examples-guide>
+Create a simple graph:
+CREATE NODE TABLE Person (id INT64 PRIMARY KEY, name STRING, age INT64);
+CREATE NODE TABLE City (name STRING PRIMARY KEY, population INT64);
+CREATE REL TABLE Follows (FROM Person TO Person, since INT64);
+CREATE REL TABLE LivesIn (FROM Person TO City);
+
+Copy data from CSV:
+COPY Person FROM 'persons.csv';
+COPY City FROM 'cities.csv';
+COPY Follows FROM 'follows.csv';
+
+Query relationships:
+MATCH (a:Person)-[:Follows]->(b:Person)
+WHERE a.age > 25
+RETURN a.name, b.name, a.age;
+
+Find shortest paths:
+MATCH p = shortest_path((a:Person)-[:Follows*]->(b:Person))
+WHERE a.name = 'Alice' AND b.name = 'Bob'
+RETURN nodes(p), rels(p);
+
+Query with JSON data (after INSTALL json; LOAD json;):
+CREATE NODE TABLE Product (id INT64 PRIMARY KEY, details JSON);
+COPY Product FROM 'products.json';
+MATCH (p:Product)
+WHERE json_extract(p.details, '$.category') = 'electronics'
+RETURN p.id, json_extract(p.details, '$.name') AS product_name;
+
+Aggregate and group:
+MATCH (p:Person)-[:LivesIn]->(c:City)
+RETURN c.name, count(p) AS population, avg(p.age) AS avg_age
+ORDER BY population DESC;
+
+Workflow:
+1. Schema Definition (MUST do this first!):
+    - CRITICAL: Define node tables with CREATE NODE TABLE
+    - CRITICAL: Define relationship tables with CREATE REL TABLE
+    - You CANNOT create nodes/relationships without first defining the tables
+
+2. Schema Discovery: Use CALL show_tables() RETURN *; to see existing tables
+
+3. Query Building: Build Cypher queries based on analytical questions
+
+4. Data Import/Export: Use COPY FROM/TO for data operations
+
+Error Handling:
+- "Table does not exist" error: You forgot CREATE NODE TABLE/CREATE REL TABLE first!
+- Schema errors: Verify table and column names exist
+- Type errors: Ensure values match declared types
+</examples-guide>

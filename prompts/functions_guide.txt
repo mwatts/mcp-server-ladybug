@@ -1,0 +1,34 @@
+<functions-guide>
+Common LadybugDB functions:
+
+Graph Traversal:
+- nodes(path): Get all nodes from a recursive relationship path
+- rels(path): Get all relationships from a recursive relationship path
+
+String Functions:
+- length(str): Get string length
+- lower(str), upper(str): Case conversion
+- starts_with(str, prefix): Check if string starts with prefix
+- contains(str, substring): Check if string contains substring
+
+Aggregation:
+- count(expr): Count rows
+- sum(expr): Sum values
+- avg(expr): Average values
+- min(expr), max(expr): Min/max values
+- collect(expr): Aggregate values into a list
+
+Date/Time:
+- date('YYYY-MM-DD'): Create date
+- timestamp('YYYY-MM-DD hh:mm:ss'): Create timestamp
+- now(): Current timestamp
+
+Type Conversion:
+- cast(value AS TYPE): Convert between types
+- typeof(expr): Get the type of an expression
+
+JSON (after INSTALL json; LOAD json;):
+- to_json(value): Convert to JSON
+- json_extract(json, path): Extract from JSON
+- json_valid(json): Validate JSON
+</functions-guide>

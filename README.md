@@ -41,14 +41,20 @@ All interactions with LadybugDB are done through writing Cypher queries.
 
 ## Installation
 
-### Using pip (recommended)
+### From source (recommended)
 
 ```bash
-pip install mcp-server-ladybug
+git clone https://github.com/LadybugDB/mcp-server-ladybug.git
+cd mcp-server-ladybug
+cargo install --path .
 mcp-server-ladybug --db-path :memory:
 ```
 
-> **Note**: Replace `:memory:` with a path like `/path/to/local.lbdb` to persist data to disk.
+### Using just
+
+```bash
+just install
+```
 
 ### Using Docker
 
@@ -58,33 +64,13 @@ docker run -it --rm ghcr.io/ladybugdb/mcp-server-ladybug:latest --db-path :memor
 
 > **Note**: Replace `:memory:` with a path like `/path/to/local.lbdb` to persist data to disk.
 
-### Using uvx
-
-```bash
-uvx mcp-server-ladybug --db-path :memory:
-```
-
-> **Note**: Replace `:memory:` with a path like `/path/to/local.lbdb` to persist data to disk.
-
-### From source
-
-```bash
-git clone https://github.com/LadybugDB/mcp-server-ladybug.git
-cd mcp-server-ladybug
-uv pip install -e .
-mcp-server-ladybug --db-path :memory:
-```
-
-> **Note**: Replace `:memory:` with a path like `/path/to/local.lbdb` to persist data to disk.
-
 ## Command Line Parameters
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `--transport` | Choice | `stdio` | Transport type. Options: `stdio`, `sse`, `stream` |
-| `--port` | Integer | `8000` | Port to listen on for sse and stream transport mode |
-| `--host` | String | `127.0.0.1` | Host to bind the MCP server for sse and stream transport mode |
-| `--db-path` | String | `:memory:` | Path to LadybugDB database file |
+| `--transport` | Choice | `stdio` | Transport type. Options: `stdio`, `sse` |
+| `--port` | Integer | `3000` | Port for SSE server (only used with sse transport) |
+| `--db-path` | String | `$HOME/.ladybug/mcp.ldbdb` | Path to LadybugDB database file |
 | `--max-rows` | Integer | `1024` | Maximum number of rows to return from queries |
 | `--max-chars` | Integer | `50000` | Maximum number of characters in query results |
 
@@ -96,9 +82,8 @@ Add the following to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "mcp-server-ladybug": {
-      "command": "uvx",
+      "command": "mcp-server-ladybug",
       "args": [
-        "mcp-server-ladybug",
         "--db-path",
         ":memory:"
       ]
@@ -153,11 +138,12 @@ RETURN p.id, json_extract(p.details, '$.name') AS product_name;
 ## Development
 
 ```bash
-uv pip install -e .
-python -m mcp_server_ladybug --db-path :memory:
+just build       # Debug build
+just lint        # Run clippy
+just test        # Run tests
+just run-stdio   # Run with stdio transport
+just run-sse     # Run with SSE transport on port 3000
 ```
-
-> **Note**: Replace `:memory:` with a path like `/path/to/local.lbdb` to persist data to disk.
 
 ## License
 
