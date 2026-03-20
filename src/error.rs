@@ -11,15 +11,6 @@ pub enum LadybugError {
     #[error("Unknown resource: {0}")]
     UnknownResource(String),
 
-    #[error("Unknown prompt: {0}")]
-    UnknownPrompt(String),
-
-    #[error("Unknown tool: {0}")]
-    UnknownTool(String),
-
-    #[error("Missing arguments: {0}")]
-    MissingArguments(String),
-
     #[error("IO error: {0}")]
     Io(#[from] std::io::Error),
 }
